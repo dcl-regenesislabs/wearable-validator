@@ -1,4 +1,4 @@
-/** P2 Model — rule-book order: materials (M-02…M-07) then geometry (M-01, M-08…M-16). */
+/** P2 Model — rule-book order: materials (M-02…M-07) then geometry (M-01, M-08…M-17). */
 import { textureCount } from "./texture-count/index.js";
 import { textureSize } from "./texture-size/index.js";
 import { textureFormat } from "./texture-format/index.js";
@@ -15,6 +15,7 @@ import { hidesCoverage } from "./hides-coverage/index.js";
 import { staticMesh } from "./static-mesh/index.js";
 import { springBones } from "./spring-bones/index.js";
 import { representationsMatch } from "./representations-match/index.js";
+import { skinDeformation } from "./skin-deformation/index.js";
 
 export const modelChecks = [
   textureCount,
@@ -32,5 +33,6 @@ export const modelChecks = [
   hidesCoverage,
   staticMesh,
   springBones,
-  representationsMatch
+  representationsMatch,
+  skinDeformation
 ];
