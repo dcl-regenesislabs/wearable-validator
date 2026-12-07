@@ -328,10 +328,13 @@ export function fileSizeLimit(itemType: "wearable" | "emote", category?: string)
 /**
  * effectiveLimit = base + Σ unique hides' budgets. Hiding the base hands adds their 500 (the docs' hands_wear
  * 1,000 → 1,500); hiding the head counts as hiding every head slot. A helmet, or anything hiding the head, tops out at
- * 4,000 (the docs' helmet rule).
+ * 4,000 (the docs' helmet rule). A skin keeps its own budget whatever it hides: it replaces the whole body, so its
+ * hides say what it covers, not geometry it takes over (the accessories it must hide would double it, and hiding the head
+ * would cap it below its own budget).
  */
 export function effectiveTriangleLimit(category: string, hides: string[] = []): number {
   const { perCategory, hiddenHandsBudget, headSlots, hiddenHeadLimit } = manifest.triangles;
+  if (category === "skin") return perCategory.skin ?? manifest.triangles.default;
   const hidesHead = hides.includes("head");
   const hidden = new Set(hidesHead ? [...hides, ...headSlots] : hides);
   hidden.delete(category);

@@ -106,6 +106,19 @@ describe("triangle-count (M-01)", () => {
     assert.equal(status(await validate(await wearableZip({ triangles: 3900 }, { category: "helmet", hides: ["head"] }), { checks: ["triangle-count"] }), "triangle-count"), "passed");
   });
 
+  it("holds a skin to its own budget whatever it hides", async () => {
+    const skin = manifest.triangles.perCategory.skin;
+    const accessories = ["mask", "eyewear", "earring", "tiara", "top_head", "hat", "helmet"];
+    for (const hides of [[], accessories, ["head", "hands", "upper_body", ...accessories]]) {
+      const [finding] = found(await validate(await wearableZip({ triangles: skin * 1.5 }, { category: "skin", hides }), { checks: ["triangle-count"] }), "triangle-count");
+      assert.equal(finding?.limit, skin, `hiding ${hides.join(", ") || "nothing"}`);
+      assert.match(finding.message, new RegExp(`over the limit of ${skin} for skin;`));
+    }
+    // hiding the head never caps a skin at the helmet limit
+    const head = await validate(await wearableZip({ triangles: 4500 }, { category: "skin", hides: ["head"] }), { checks: ["triangle-count"] });
+    assert.equal(status(head, "triangle-count"), "passed");
+  });
+
   it("warns on TRIANGLE_STRIP/FAN primitives", async () => {
     const zip = await wearableZip({ stripVertices: 5 });
     const result = await validate(zip, { checks: ["triangle-count"] });
